@@ -41,6 +41,7 @@ type Witness struct {
 	Headers []*types.Header     // Past headers in reverse order (0=parent, 1=parent's-parent, etc). First *must* be set.
 	Codes   map[string]struct{} // Set of bytecodes ran or accessed
 	State   map[string]struct{} // Set of MPT state trie nodes (account and storage together)
+	Keys    [][]byte            // Auxiliary key preimages from the external witness format
 
 	chain HeaderReader  // Chain reader to convert block hash ops to header proofs
 	stats *WitnessStats // Optional statistics collector
@@ -130,6 +131,7 @@ func (w *Witness) Copy() *Witness {
 		Headers: slices.Clone(w.Headers),
 		Codes:   maps.Clone(w.Codes),
 		State:   maps.Clone(w.State),
+		Keys:    slices.Clone(w.Keys),
 		chain:   w.chain,
 	}
 	if w.stats != nil {

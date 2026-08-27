@@ -49,6 +49,10 @@ func (w *Witness) ToExtWitness() *ExtWitness {
 	slices.SortFunc(ext.State, func(a, b hexutil.Bytes) int {
 		return bytes.Compare(a, b)
 	})
+	ext.Keys = make([]hexutil.Bytes, len(w.Keys))
+	for i, key := range w.Keys {
+		ext.Keys[i] = slices.Clone(key)
+	}
 	return ext
 }
 
@@ -71,6 +75,10 @@ func (w *Witness) FromExtWitness(ext *ExtWitness) error {
 	w.State = make(map[string]struct{}, len(ext.State))
 	for _, node := range ext.State {
 		w.State[string(node)] = struct{}{}
+	}
+	w.Keys = make([][]byte, len(ext.Keys))
+	for i, key := range ext.Keys {
+		w.Keys[i] = slices.Clone(key)
 	}
 	return nil
 }
